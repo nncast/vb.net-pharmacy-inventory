@@ -46,6 +46,7 @@ Partial Class CategoryForm
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.shapesearch = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.ShapeContainer4 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
+        Me.Panel4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel4.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -82,6 +83,7 @@ Partial Class CategoryForm
         '
         'txtsearch
         '
+        Me.txtsearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearch.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtsearch.Location = New System.Drawing.Point(845, 75)
         Me.txtsearch.Name = "txtsearch"
@@ -118,6 +120,7 @@ Partial Class CategoryForm
         '
         'Label2
         '
+        Me.Label2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.FromArgb(CType(CType(244, Byte), Integer), CType(CType(245, Byte), Integer), CType(CType(250, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(750, 75)
@@ -165,6 +168,7 @@ Partial Class CategoryForm
         '
         'categorylist
         '
+        Me.categorylist.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.categorylist.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.categorylist.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2})
         Me.categorylist.FullRowSelect = True
@@ -188,6 +192,7 @@ Partial Class CategoryForm
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -299,6 +304,7 @@ Partial Class CategoryForm
         '
         'ShapeContainer4
         '
+        Me.ShapeContainer4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer4.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer4.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer4.Name = "ShapeContainer4"

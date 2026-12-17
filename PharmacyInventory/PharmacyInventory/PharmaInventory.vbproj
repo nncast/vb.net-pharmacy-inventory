@@ -98,6 +98,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Conn.vb" />
+    <Compile Include="Responsive.vb" />
     <Compile Include="Toast.vb" />
     <Compile Include="Dashboard\Dashboard.Designer.vb">
       <DependentUpon>Dashboard.vb</DependentUpon>

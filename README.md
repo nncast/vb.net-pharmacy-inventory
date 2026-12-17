@@ -34,7 +34,7 @@
 
 - Inventory management with stock in/out tracking
 - Delivery tracking and driver assignment
-- Windows Forms interface for ease of use
+- Windows Forms interface for ease of use, in a window that can be resized and maximised
 - MySQL database integration
 
 ## Development environment
