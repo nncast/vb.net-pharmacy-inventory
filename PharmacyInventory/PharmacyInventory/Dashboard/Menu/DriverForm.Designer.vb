@@ -52,6 +52,7 @@ Partial Class DriverForm
         Me.txtsearch = New System.Windows.Forms.TextBox()
         Me.shapesearch = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.ShapeContainer5 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
+        Me.Panel4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel4.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -60,6 +61,7 @@ Partial Class DriverForm
         '
         'driverlist
         '
+        Me.driverlist.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.driverlist.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.driverlist.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3})
         Me.driverlist.FullRowSelect = True
@@ -204,6 +206,7 @@ Partial Class DriverForm
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -319,6 +322,7 @@ Partial Class DriverForm
         '
         'Label3
         '
+        Me.Label3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.FromArgb(CType(CType(244, Byte), Integer), CType(CType(245, Byte), Integer), CType(CType(250, Byte), Integer))
         Me.Label3.Location = New System.Drawing.Point(750, 75)
@@ -329,6 +333,7 @@ Partial Class DriverForm
         '
         'txtsearch
         '
+        Me.txtsearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearch.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.txtsearch.Location = New System.Drawing.Point(845, 75)
         Me.txtsearch.Name = "txtsearch"
@@ -347,6 +352,7 @@ Partial Class DriverForm
         '
         'ShapeContainer5
         '
+        Me.ShapeContainer5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer5.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer5.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer5.Name = "ShapeContainer5"
