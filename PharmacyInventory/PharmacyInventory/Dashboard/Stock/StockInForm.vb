@@ -73,10 +73,6 @@
     End Sub
 
     ' Current stock of a product (call inside the transaction so the value is current).
-    Private Function StockOf(productId As Integer) As Integer
-        Return CInt(GetValue("SELECT stock FROM product WHERE productid = @p", P("@p", productId)))
-    End Function
-
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If cmbsupplier.SelectedIndex = -1 Or cmbProduct.SelectedIndex = -1 Then
             MsgBox("Please complete all fields.", MsgBoxStyle.Information, "Missing Information")
@@ -94,15 +90,9 @@
 
         If adding Then
             Try
-                BeginTransaction()
-                Execute("INSERT INTO stockin (supplierid) VALUES (@s)", P("@s", supplierId))
-                Dim stockInId As Integer = GetLastInsertedID()
-                Execute("INSERT INTO stockin_details (stockinid, productid, quantity) VALUES (@si, @p, @q)", P("@si", stockInId), P("@p", productId), P("@q", quantity))
-                Execute("UPDATE product SET stock = stock + @q WHERE productid = @p", P("@q", quantity), P("@p", productId))
-                CommitTransaction()
+                StockLogic.AddStockIn(supplierId, productId, quantity)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("Error: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
                 Exit Sub
             End Try
 
@@ -115,26 +105,9 @@
 
         ElseIf updating Then
             Try
-                BeginTransaction()
-                GetQuery("SELECT productid, quantity FROM stockin_details WHERE stockinid = @si", "current_detail", P("@si", stockinid))
-                If ds.Tables("current_detail").Rows.Count = 0 Then Throw New InvalidOperationException("This stock-in record no longer exists.")
-
-                Dim oldProductId As Integer = CInt(ds.Tables("current_detail").Rows(0)("productid"))
-                Dim oldQuantity As Integer = CInt(ds.Tables("current_detail").Rows(0)("quantity"))
-
-                ' Undo the old quantity, then add the new one (possibly to a different product).
-                If StockOf(oldProductId) - oldQuantity + If(oldProductId = productId, quantity, 0) < 0 Then
-                    Throw New InvalidOperationException("Some of the stock from this record has already been used, so it can't be reduced that much.")
-                End If
-
-                Execute("UPDATE product SET stock = stock - @q WHERE productid = @p", P("@q", oldQuantity), P("@p", oldProductId))
-                Execute("UPDATE product SET stock = stock + @q WHERE productid = @p", P("@q", quantity), P("@p", productId))
-                Execute("UPDATE stockin SET supplierid = @s WHERE id = @si", P("@s", supplierId), P("@si", stockinid))
-                Execute("UPDATE stockin_details SET productid = @p, quantity = @q WHERE stockinid = @si", P("@p", productId), P("@q", quantity), P("@si", stockinid))
-                CommitTransaction()
+                StockLogic.UpdateStockIn(stockinid, supplierId, productId, quantity)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("Error: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
                 Exit Sub
             End Try
 
@@ -230,22 +203,9 @@
 
         If MsgBox("Are you sure you want to delete this stock-in record? Its quantity will be removed from the product's stock.", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
             Try
-                BeginTransaction()
-                GetQuery("SELECT productid, quantity FROM stockin_details WHERE stockinid = @si", "delete_detail", P("@si", stockinid))
-                For Each row As DataRow In ds.Tables("delete_detail").Rows
-                    Dim productId As Integer = CInt(row("productid"))
-                    Dim quantity As Integer = CInt(row("quantity"))
-                    If StockOf(productId) < quantity Then
-                        Throw New InvalidOperationException("Some of this stock has already been used, so the record can't be deleted.")
-                    End If
-                    Execute("UPDATE product SET stock = stock - @q WHERE productid = @p", P("@q", quantity), P("@p", productId))
-                Next
-                Execute("DELETE FROM stockin_details WHERE stockinid = @si", P("@si", stockinid))
-                Execute("DELETE FROM stockin WHERE id = @si", P("@si", stockinid))
-                CommitTransaction()
+                StockLogic.DeleteStockIn(stockinid)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("Error: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
                 Exit Sub
             End Try
 

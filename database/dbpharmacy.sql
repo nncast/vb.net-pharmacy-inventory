@@ -254,6 +254,19 @@ CREATE TABLE `supplier` (
 
 insert  into `supplier`(`id`,`name`,`contact`,`address`) values (1,'MedTech Solutions','5557654','456 Industrial Park'),(2,'Lifeline Medical Supply','5553333','789 Wellness Rd');
 
+/*Table structure for table `activitylog` */
+
+DROP TABLE IF EXISTS `activitylog`;
+
+CREATE TABLE `activitylog` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `module` varchar(100) NOT NULL,
+  `action` varchar(50) NOT NULL,
+  `recordid` int(11) DEFAULT NULL,
+  `loggedat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;

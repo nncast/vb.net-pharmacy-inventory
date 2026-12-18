@@ -93,15 +93,6 @@
         pnlinput.Enabled = True
     End Sub
 
-    ' Puts back the stock of every stock-out recorded for a delivery and removes those records.
-    Private Sub ReverseStockout(customerDeliveryId As Integer)
-        GetQuery("SELECT sod.productid, sod.quantity FROM stockout so INNER JOIN stockout_details sod ON so.id = sod.stockoutid WHERE so.customer_delivery_id = @cd",
-                 "reverse_stockout", P("@cd", customerDeliveryId))
-        For Each row As DataRow In ds.Tables("reverse_stockout").Rows
-            Execute("UPDATE product SET stock = stock + @q WHERE productid = @p", P("@q", CInt(row("quantity"))), P("@p", CInt(row("productid"))))
-        Next
-        Execute("DELETE FROM stockout WHERE customer_delivery_id = @cd", P("@cd", customerDeliveryId))
-    End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If deliveryid = 0 Or cmbStatus.SelectedIndex = -1 Then
@@ -114,64 +105,14 @@
             Exit Sub
         End If
 
-        GetQuery("SELECT status, orderid, deliveryid FROM customer_delivery WHERE id = @id", "current_delivery", P("@id", deliveryid))
-        If ds.Tables("current_delivery").Rows.Count = 0 Then
-            MsgBox("This delivery no longer exists.", MsgBoxStyle.Exclamation, "Not Found")
-            fill()
-            clearFields()
-            Exit Sub
-        End If
-
-        Dim current As DataRow = ds.Tables("current_delivery").Rows(0)
-        Dim oldStatus As String = current("status").ToString()
-        Dim newStatus As String = cmbStatus.SelectedItem.ToString()
-        Dim orderDriverId As Integer = CInt(current("deliveryid"))
-        Dim deliveredOrderId As Integer = CInt(current("orderid"))
-        Dim stockMessage As String = ""
-
+        Dim stockMessage As String
         Try
-            BeginTransaction()
-
-            Execute("UPDATE customer_delivery SET status = @s WHERE id = @id", P("@s", newStatus), P("@id", deliveryid))
-            ' customer_delivery.deliveryid points at the order_driver row; its id is not the delivery's id.
-            Execute("UPDATE order_driver SET driverid = @d WHERE id = @od", P("@d", cmbDriver.SelectedValue), P("@od", orderDriverId))
-
-            If newStatus = "Delivered" AndAlso oldStatus <> "Delivered" Then
-                ' Stock only leaves once, when the delivery first becomes Delivered.
-                GetQuery("SELECT od.productid, od.quantity, p.stock, p.productname FROM orderdetails od INNER JOIN product p ON od.productid = p.productid WHERE od.orderid = @o",
-                         "orderdetails", P("@o", deliveredOrderId))
-
-                Execute("INSERT INTO stockout (customer_delivery_id, transactiondate) VALUES (@cd, NOW())", P("@cd", deliveryid))
-                Dim stockoutId As Integer = GetLastInsertedID()
-
-                ' Stock left per product as each line goes out; an order can list a product
-                ' more than once, so later lines must see what earlier lines took.
-                Dim stockLeft As New Dictionary(Of Integer, Integer)
-                For Each row As DataRow In ds.Tables("orderdetails").Rows
-                    Dim productId As Integer = CInt(row("productid"))
-                    Dim quantity As Integer = CInt(row("quantity"))
-                    If Not stockLeft.ContainsKey(productId) Then stockLeft(productId) = CInt(row("stock"))
-
-                    If quantity > stockLeft(productId) Then
-                        Throw New InvalidOperationException("Not enough stock for " & row("productname").ToString() & " (needs " & quantity & ", has " & stockLeft(productId) & ").")
-                    End If
-                    stockLeft(productId) -= quantity
-
-                    Execute("INSERT INTO stockout_details (stockoutid, productid, quantity, stock_after) VALUES (@so, @p, @q, @after)",
-                            P("@so", stockoutId), P("@p", productId), P("@q", quantity), P("@after", stockLeft(productId)))
-                    Execute("UPDATE product SET stock = stock - @q WHERE productid = @p", P("@q", quantity), P("@p", productId))
-                Next
-                stockMessage = "Its stock was taken out of inventory."
-
-            ElseIf oldStatus = "Delivered" AndAlso newStatus <> "Delivered" Then
-                ReverseStockout(deliveryid)
-                stockMessage = "The delivery is no longer Delivered, so its stock was returned to inventory."
-            End If
-
-            CommitTransaction()
+            stockMessage = DeliveryLogic.UpdateDelivery(deliveryid, CInt(cmbDriver.SelectedValue), cmbStatus.SelectedItem.ToString())
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Error updating delivery status or driver: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+            ' The delivery may have been removed, or the stock may have run out
+            ' under us, so show the lists as they now are.
+            fillDeliveryHistory()
             Exit Sub
         End Try
 
@@ -256,15 +197,11 @@
         End If
 
         Try
-            BeginTransaction()
-            Execute("INSERT INTO order_driver (orderid, driverid) VALUES (@o, @d)", P("@o", orderid), P("@d", cmbDriver.SelectedValue))
-            Dim orderDriverId As Integer = GetLastInsertedID()
-            Execute("INSERT INTO customer_delivery (customerid, orderid, deliveryid, status) " &
-                    "VALUES ((SELECT customerid FROM orders WHERE id = @o), @o, @od, 'Pending')", P("@o", orderid), P("@od", orderDriverId))
-            CommitTransaction()
+            DeliveryLogic.AssignDriver(orderid, CInt(cmbDriver.SelectedValue))
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Error assigning driver: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+            fillOrdersToDeliver()
+            clearFields()
             Exit Sub
         End Try
 
@@ -282,30 +219,25 @@
             Exit Sub
         End If
 
-        GetQuery("SELECT status, deliveryid FROM customer_delivery WHERE id = @id", "delete_delivery", P("@id", deliveryid))
-        If ds.Tables("delete_delivery").Rows.Count = 0 Then
+        Dim current As DeliveryLogic.DeliveryState
+        Try
+            current = DeliveryLogic.RequireDelivery(deliveryid)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Found")
             fill()
             clearFields()
             Exit Sub
-        End If
+        End Try
 
-        Dim status As String = ds.Tables("delete_delivery").Rows(0)("status").ToString()
-        Dim orderDriverId As Integer = CInt(ds.Tables("delete_delivery").Rows(0)("deliveryid"))
         Dim question As String = "Are you sure you want to delete this delivery?"
-        If status = "Delivered" Then question &= vbCrLf & "It was already delivered, so its stock will be returned to inventory."
+        If current.Status = "Delivered" Then question &= vbCrLf & "It was already delivered, so its stock will be returned to inventory."
 
         If MsgBox(question, MsgBoxStyle.YesNo, "Confirm Deletion") = MsgBoxResult.No Then Exit Sub
 
         Try
-            BeginTransaction()
-            If status = "Delivered" Then ReverseStockout(deliveryid)
-            Execute("DELETE FROM customer_delivery WHERE id = @id", P("@id", deliveryid))
-            ' Remove the driver assignment of *this* delivery's order (looked up, not taken from the textbox).
-            Execute("DELETE FROM order_driver WHERE id = @od", P("@od", orderDriverId))
-            CommitTransaction()
+            DeliveryLogic.DeleteDelivery(deliveryid)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Error deleting delivery: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
             Exit Sub
         End Try
 
