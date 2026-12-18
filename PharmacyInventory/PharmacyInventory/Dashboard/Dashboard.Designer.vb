@@ -25,6 +25,7 @@ Partial Class Dashboard
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Dashboard))
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.lbllog = New System.Windows.Forms.Label()
         Me.lbldriver = New System.Windows.Forms.Label()
         Me.lbldelivery = New System.Windows.Forms.Label()
         Me.lblorder = New System.Windows.Forms.Label()
@@ -54,6 +55,7 @@ Partial Class Dashboard
         '
         Me.Panel1.BackColor = System.Drawing.Color.White
         Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Controls.Add(Me.lbllog)
         Me.Panel1.Controls.Add(Me.lbldriver)
         Me.Panel1.Controls.Add(Me.lbldelivery)
         Me.Panel1.Controls.Add(Me.lblorder)
@@ -75,7 +77,7 @@ Partial Class Dashboard
         '
         Me.Label1.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Label1.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.DarkGray
+        Me.Label1.ForeColor = System.Drawing.Color.DimGray
         Me.Label1.Location = New System.Drawing.Point(4, 731)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
@@ -87,7 +89,7 @@ Partial Class Dashboard
         'lbldriver
         '
         Me.lbldriver.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbldriver.ForeColor = System.Drawing.Color.DarkGray
+        Me.lbldriver.ForeColor = System.Drawing.Color.DimGray
         Me.lbldriver.Location = New System.Drawing.Point(0, 410)
         Me.lbldriver.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbldriver.Name = "lbldriver"
@@ -96,10 +98,22 @@ Partial Class Dashboard
         Me.lbldriver.Text = "Driver"
         Me.lbldriver.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
+        'lbllog
+        '
+        Me.lbllog.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbllog.ForeColor = System.Drawing.Color.DimGray
+        Me.lbllog.Location = New System.Drawing.Point(0, 616)
+        Me.lbllog.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lbllog.Name = "lbllog"
+        Me.lbllog.Size = New System.Drawing.Size(308, 51)
+        Me.lbllog.TabIndex = 10
+        Me.lbllog.Text = "Activity Log"
+        Me.lbllog.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
         'lbldelivery
         '
         Me.lbldelivery.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbldelivery.ForeColor = System.Drawing.Color.DarkGray
+        Me.lbldelivery.ForeColor = System.Drawing.Color.DimGray
         Me.lbldelivery.Location = New System.Drawing.Point(0, 565)
         Me.lbldelivery.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbldelivery.Name = "lbldelivery"
@@ -111,7 +125,7 @@ Partial Class Dashboard
         'lblorder
         '
         Me.lblorder.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblorder.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblorder.ForeColor = System.Drawing.Color.DimGray
         Me.lblorder.Location = New System.Drawing.Point(0, 514)
         Me.lblorder.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblorder.Name = "lblorder"
@@ -123,7 +137,7 @@ Partial Class Dashboard
         'lblstock
         '
         Me.lblstock.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblstock.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblstock.ForeColor = System.Drawing.Color.DimGray
         Me.lblstock.Location = New System.Drawing.Point(0, 461)
         Me.lblstock.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblstock.Name = "lblstock"
@@ -135,7 +149,7 @@ Partial Class Dashboard
         'lblsupplier
         '
         Me.lblsupplier.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblsupplier.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblsupplier.ForeColor = System.Drawing.Color.DimGray
         Me.lblsupplier.Location = New System.Drawing.Point(0, 308)
         Me.lblsupplier.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblsupplier.Name = "lblsupplier"
@@ -147,7 +161,7 @@ Partial Class Dashboard
         'lblcustomer
         '
         Me.lblcustomer.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblcustomer.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblcustomer.ForeColor = System.Drawing.Color.DimGray
         Me.lblcustomer.Location = New System.Drawing.Point(0, 359)
         Me.lblcustomer.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblcustomer.Name = "lblcustomer"
@@ -159,7 +173,7 @@ Partial Class Dashboard
         'lblproduct
         '
         Me.lblproduct.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblproduct.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblproduct.ForeColor = System.Drawing.Color.DimGray
         Me.lblproduct.Location = New System.Drawing.Point(0, 257)
         Me.lblproduct.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblproduct.Name = "lblproduct"
@@ -171,7 +185,7 @@ Partial Class Dashboard
         'lblcategory
         '
         Me.lblcategory.Font = New System.Drawing.Font("Candara", 18.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblcategory.ForeColor = System.Drawing.Color.DarkGray
+        Me.lblcategory.ForeColor = System.Drawing.Color.DimGray
         Me.lblcategory.Location = New System.Drawing.Point(0, 206)
         Me.lblcategory.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblcategory.Name = "lblcategory"
@@ -305,6 +319,7 @@ Partial Class Dashboard
     Friend WithEvents lblstock As System.Windows.Forms.Label
     Friend WithEvents lblsupplier As System.Windows.Forms.Label
     Friend WithEvents lblcustomer As System.Windows.Forms.Label
+    Friend WithEvents lbllog As System.Windows.Forms.Label
     Friend WithEvents lbldriver As System.Windows.Forms.Label
     Friend WithEvents lbldelivery As System.Windows.Forms.Label
     Friend WithEvents lblorder As System.Windows.Forms.Label

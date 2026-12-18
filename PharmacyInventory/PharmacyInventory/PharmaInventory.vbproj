@@ -98,8 +98,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Conn.vb" />
+    <Compile Include="OrderLogic.vb" />
+    <Compile Include="DeliveryLogic.vb" />
+    <Compile Include="StockLogic.vb" />
     <Compile Include="Responsive.vb" />
     <Compile Include="Toast.vb" />
+    <Compile Include="Dashboard\ActivityLogForm.Designer.vb">
+      <DependentUpon>ActivityLogForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\ActivityLogForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dashboard\Dashboard.Designer.vb">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </Compile>
@@ -190,6 +199,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Dashboard\ActivityLogForm.resx">
+      <DependentUpon>ActivityLogForm.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard\Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </EmbeddedResource>

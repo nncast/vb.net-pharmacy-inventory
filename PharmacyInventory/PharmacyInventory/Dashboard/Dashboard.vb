@@ -66,6 +66,14 @@
         OrderForm.fillOrderHistory()
     End Sub
 
+    Private Sub lbllog_Click(sender As Object, e As EventArgs) Handles lbllog.Click
+        labelclicked(lbllog)
+        switchPanel(ActivityLogForm)
+        pnlhome.Visible = True
+        lbltitle.Text = "Dashboard / Activity Log"
+        ActivityLogForm.fill()
+    End Sub
+
     Private Sub lbldelivery_Click(sender As Object, e As EventArgs) Handles lbldelivery.Click
         labelclicked(lbldelivery)
         switchPanel(DeliveryForm)

@@ -79,10 +79,6 @@
     End Sub
 
     ' Stock leaves the shelf when an order is delivered, so delivered orders can't be changed.
-    Private Function IsDelivered(id As Integer) As Boolean
-        Return CInt(GetValue("SELECT COUNT(*) FROM customer_delivery WHERE orderid = @o AND status = 'Delivered'", P("@o", id))) > 0
-    End Function
-
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
         lbltotal.Text = "00.00"
         enablebuttons()
@@ -222,23 +218,13 @@
 
         Dim wasAdding As Boolean = adding
         Try
-            BeginTransaction()
             If adding Then
-                Execute("INSERT INTO orders (customerid) VALUES (@c)", P("@c", customerId))
-                orderid = GetLastInsertedID()
+                orderid = OrderLogic.CreateOrder(customerId, OrderLogic.ReadCart(lvcart))
             Else
-                Execute("UPDATE orders SET customerid = @c WHERE id = @o", P("@c", customerId), P("@o", orderid))
-                Execute("DELETE FROM orderdetails WHERE orderid = @o", P("@o", orderid))
+                OrderLogic.UpdateOrder(orderid, customerId, OrderLogic.ReadCart(lvcart))
             End If
-
-            For Each item As ListViewItem In lvcart.Items
-                Execute("INSERT INTO orderdetails (orderid, productid, quantity, price) VALUES (@o, @p, @q, @price)",
-                        P("@o", orderid), P("@p", CInt(item.SubItems(4).Text)), P("@q", CInt(item.SubItems(1).Text)), P("@price", CDec(item.SubItems(2).Text)))
-            Next
-            CommitTransaction()
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not save the order: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
             Exit Sub
         End Try
 
@@ -374,26 +360,21 @@
             Exit Sub
         End If
 
-        If IsDelivered(orderid) Then
+        If OrderLogic.IsDelivered(orderid) Then
             MsgBox("This order has already been delivered. Delete its delivery first (that returns the stock), then delete the order.", MsgBoxStyle.Exclamation, "Order Delivered")
             Exit Sub
         End If
 
         Dim question As String = "Are you sure you want to delete this order?"
-        If CInt(GetValue("SELECT COUNT(*) FROM customer_delivery WHERE orderid = @o", P("@o", orderid))) > 0 Then
+        If OrderLogic.HasDelivery(orderid) Then
             question &= vbCrLf & "Its pending delivery will also be removed."
         End If
 
         If MsgBox(question, MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Deletion") = MsgBoxResult.Yes Then
             Try
-                BeginTransaction()
-                Execute("DELETE FROM orderdetails WHERE orderid = @o", P("@o", orderid))
-                ' order_driver and customer_delivery rows are removed by ON DELETE CASCADE.
-                Execute("DELETE FROM orders WHERE id = @o", P("@o", orderid))
-                CommitTransaction()
+                OrderLogic.DeleteOrder(orderid)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("An error occurred while deleting the order: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
                 Exit Sub
             End Try
 
