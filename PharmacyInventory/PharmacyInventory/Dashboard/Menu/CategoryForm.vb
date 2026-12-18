@@ -177,6 +177,7 @@
     ' for, and keeps the drawn panels in step with the anchored ones.
     Private Sub ResponsiveLoad(sender As Object, e As EventArgs) Handles MyBase.Load
         Responsive.Hold(Me)
+        Responsive.Follow(Me.shapesearch, Responsive.Follows.Right)
         Responsive.Fill(Me.categorylist)
         Responsive.Follow(Me.RectangleShape1, Responsive.Follows.Width Or Responsive.Follows.Height)
     End Sub
