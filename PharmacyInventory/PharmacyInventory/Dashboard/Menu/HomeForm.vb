@@ -121,7 +121,6 @@
         Dashboard.switchPanel(DeliveryForm)
         Dashboard.lbltitle.Text = "Dashboard / Delivery"
         DeliveryForm.fill()
-        DeliveryForm.fillDrivers()
         Dashboard.pnlhome.Visible = True
     End Sub
 

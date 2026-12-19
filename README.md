@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.0-0566BB?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-0.5.0-0566BB?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/status-complete-1A7F37?style=flat-square" alt="status">
   <img src="https://img.shields.io/badge/VB.NET-Windows_Forms-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="VB.NET">
   <img src="https://img.shields.io/badge/.NET_Framework-4.8.1-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Framework">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <b>Download v0.4.0:</b>
-  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.4.0/PharmacyInventory-v0.4.0-Windows.zip">Windows (.zip)</a> ·
-  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.4.0.zip">Source (.zip)</a> |
+  <b>Download v0.5.0:</b>
+  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.5.0/PharmacyInventory-v0.5.0-Windows.zip">Windows (.zip)</a> ·
+  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.5.0.zip">Source (.zip)</a> |
   <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases">All releases</a>
 </p>
 
@@ -21,7 +21,7 @@
 
 **Pharmease Medical Store** is a desktop-based inventory management system developed in **VB.NET** for pharmacies and medical suppliers. It enables real-time tracking of inventory levels, supply movement, and delivery logistics, including driver dispatch and delivery records.
 
-> **Current version: v0.4.0** — orders, deliveries and stock are handled by their own logic modules, and an Activity Log section records what changed and when. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
+> **Current version: v0.5.0** — adding and editing a record happens in its own dialog window, so every section is a plain list with New, Update and Delete above it. Orders, deliveries and stock are handled by their own logic modules, an Activity Log section records what changed and when, and every window wears the PharmEase logo. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/home.png" width="400" alt="Home dashboard"/>
@@ -33,6 +33,7 @@
 ## Features
 
 - Inventory management with stock in/out tracking
+- Adding and editing a record in a dialog of its own, opened from New, Update or a double-click on the list
 - Delivery tracking and driver assignment
 - Windows Forms interface for ease of use, in a window that can be resized and maximised
 - MySQL database integration
@@ -62,14 +63,14 @@
 
 **Windows build (no Visual Studio needed)**
 
-1. Download [`PharmacyInventory-v0.4.0-Windows.zip`](https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.4.0/PharmacyInventory-v0.4.0-Windows.zip) from the [v0.4.0 release](https://github.com/nncast/vb.net-pharmacy-inventory/releases/tag/v0.4.0) and extract it.
+1. Download [`PharmacyInventory-v0.5.0-Windows.zip`](https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.5.0/PharmacyInventory-v0.5.0-Windows.zip) from the [v0.5.0 release](https://github.com/nncast/vb.net-pharmacy-inventory/releases/tag/v0.5.0) and extract it.
 2. Start MySQL (XAMPP, WAMP, or another server) and import `database/dbpharmacy.sql` from the extracted folder.
 3. If your MySQL server, port, user or password differ from `localhost:3306` / `root` / no password, open `PharmacyInventory.exe.config` in Notepad and edit the `PharmacyDb` connection string.
 4. Run `PharmacyInventory.exe`.
 
 **From source**
 
-1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.4.0.zip).
+1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.5.0.zip).
    ```bash
    git clone https://github.com/nncast/vb.net-pharmacy-inventory.git
    ```

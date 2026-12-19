@@ -9,6 +9,7 @@
     <StartupObject>PharmacyInventory.My.MyApplication</StartupObject>
     <RootNamespace>PharmacyInventory</RootNamespace>
     <AssemblyName>PharmacyInventory</AssemblyName>
+    <ApplicationIcon>pharmease.ico</ApplicationIcon>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
@@ -97,6 +98,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AppIcon.vb" />
     <Compile Include="Conn.vb" />
     <Compile Include="OrderLogic.vb" />
     <Compile Include="DeliveryLogic.vb" />
@@ -118,7 +120,19 @@
     <Compile Include="Dashboard\Menu\DriverForm.Designer.vb">
       <DependentUpon>DriverForm.vb</DependentUpon>
     </Compile>
+    <Compile Include="Dashboard\Menu\DlgDriver.Designer.vb">
+      <DependentUpon>DlgDriver.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgDriver.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dashboard\Menu\DriverForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgCategory.Designer.vb">
+      <DependentUpon>DlgCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgCategory.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard\Menu\CategoryForm.Designer.vb">
@@ -127,10 +141,22 @@
     <Compile Include="Dashboard\Menu\CategoryForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Dashboard\Menu\DlgCustomer.Designer.vb">
+      <DependentUpon>DlgCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dashboard\Menu\CustomerForm.Designer.vb">
       <DependentUpon>CustomerForm.vb</DependentUpon>
     </Compile>
     <Compile Include="Dashboard\Menu\CustomerForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgDelivery.Designer.vb">
+      <DependentUpon>DlgDelivery.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgDelivery.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard\Menu\DeliveryForm.Designer.vb">
@@ -145,10 +171,22 @@
     <Compile Include="Dashboard\Menu\HomeForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Dashboard\Menu\DlgOrder.Designer.vb">
+      <DependentUpon>DlgOrder.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgOrder.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dashboard\Menu\OrderForm.Designer.vb">
       <DependentUpon>OrderForm.vb</DependentUpon>
     </Compile>
     <Compile Include="Dashboard\Menu\OrderForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgProduct.Designer.vb">
+      <DependentUpon>DlgProduct.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgProduct.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard\Menu\ProductForm.Designer.vb">
@@ -163,10 +201,22 @@
     <Compile Include="Dashboard\Stock\StockForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Dashboard\Stock\DlgStockIn.Designer.vb">
+      <DependentUpon>DlgStockIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Stock\DlgStockIn.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dashboard\Stock\StockInForm.Designer.vb">
       <DependentUpon>StockInForm.vb</DependentUpon>
     </Compile>
     <Compile Include="Dashboard\Stock\StockInForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgSupplier.Designer.vb">
+      <DependentUpon>DlgSupplier.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard\Menu\DlgSupplier.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard\Menu\SupplierForm.Designer.vb">
@@ -265,4 +315,7 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <EmbeddedResource Include="pharmease.ico" />
+  </ItemGroup>
 </Project>

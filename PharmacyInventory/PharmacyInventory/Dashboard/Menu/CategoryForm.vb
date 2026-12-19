@@ -1,15 +1,9 @@
 ﻿Public Class CategoryForm
-    Public adding As Boolean = False
-    Public updating As Boolean = False
     Public categoryid As Integer = Nothing
 
     Private Sub CategoryForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
-
         fill()
-        btnnew.Enabled = True
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
     End Sub
 
     Public Sub fill()
@@ -27,32 +21,20 @@
         Next
     End Sub
 
-    Public Sub clearfields()
-        txtcategoryname.Clear()
-        categoryid = Nothing
-    End Sub
-
-    Public Sub enablebuttons()
-        btnnew.Enabled = 0
-        btnupdate.Enabled = 0
-        btndelete.Enabled = 0
-        btncancel.Enabled = 1
-        btnsave.Enabled = 1
-    End Sub
-
-    Public Sub disablebuttons()
-        btnnew.Enabled = 1
-        btnupdate.Enabled = 1
-        btndelete.Enabled = 1
-        btncancel.Enabled = 1
-        btnsave.Enabled = 0
+    ' New, Update and the list's double-click all go through the same dialog:
+    ' it takes the category id -- 0 to add -- and answers with its DialogResult.
+    Private Sub OpenCategory(recordId As Integer)
+        Using dlg As New DlgCategory()
+            dlg.RecordID = recordId
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                fill()
+                categoryid = Nothing
+            End If
+        End Using
     End Sub
 
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
-        enablebuttons()
-        clearfields()
-        adding = True
-        pnlinput.Enabled = True
+        OpenCategory(0)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
@@ -60,42 +42,20 @@
             MsgBox("Select a category to update.", MsgBoxStyle.Information, "No Selection")
             Exit Sub
         End If
-
-        enablebuttons()
-        updating = True
-        pnlinput.Enabled = True
+        OpenCategory(categoryid)
     End Sub
 
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtcategoryname.Text.Trim = "" Then
-            MsgBox("Category name is required!", MsgBoxStyle.Critical, "Validation Error")
+    Private Sub categorylist_SelectedIndexChanged(sender As Object, e As EventArgs) Handles categorylist.SelectedIndexChanged
+        If categorylist.SelectedItems.Count = 0 Then
+            categoryid = Nothing
             Exit Sub
         End If
+        categoryid = CInt(categorylist.SelectedItems(0).SubItems(0).Text)
+    End Sub
 
-        If CInt(GetValue("SELECT COUNT(*) FROM category WHERE categoryname = @n AND id <> @id", P("@n", txtcategoryname.Text.Trim()), P("@id", If(updating, categoryid, -1)))) > 0 Then
-            MsgBox("A category with this name already exists.", MsgBoxStyle.Critical, "Validation Error")
-            Exit Sub
-        End If
-
-        If adding Then
-            If SetQuery("INSERT INTO category (categoryname) VALUES (@n)", P("@n", txtcategoryname.Text.Trim())) Then
-                fill()
-                clearfields()
-                disablebuttons()
-                pnlinput.Enabled = False
-                adding = False
-                Toast.Notify("Category added successfully!")
-            End If
-        ElseIf updating Then
-            If SetQuery("UPDATE category SET categoryname = @n WHERE id = @id", P("@n", txtcategoryname.Text.Trim()), P("@id", categoryid)) Then
-                fill()
-                clearfields()
-                disablebuttons()
-                pnlinput.Enabled = False
-                updating = False
-                Toast.Notify("Category updated successfully!")
-            End If
-        End If
+    Private Sub categorylist_DoubleClick(sender As Object, e As EventArgs) Handles categorylist.DoubleClick
+        If categorylist.SelectedItems.Count = 0 Then Exit Sub
+        OpenCategory(CInt(categorylist.SelectedItems(0).SubItems(0).Text))
     End Sub
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -114,54 +74,15 @@
 
         If MsgBox("Are you sure you want to delete this category?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
             If SetQuery("DELETE FROM category WHERE id = @id", P("@id", categoryid)) Then
+                categoryid = Nothing
                 fill()
-                clearfields()
                 Toast.Notify("Category deleted successfully!")
             End If
         End If
     End Sub
 
-    Private Sub categorylist_DoubleClick(sender As Object, e As EventArgs) Handles categorylist.DoubleClick
-        If adding Or updating Or categorylist.SelectedItems.Count = 0 Then Exit Sub
-
-        categoryid = CInt(categorylist.SelectedItems(0).SubItems(0).Text)
-        txtcategoryname.Text = categorylist.SelectedItems(0).SubItems(1).Text
-
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        If adding Then
-            If MsgBox("Are you sure you want to cancel adding new category information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                adding = False
-            Else
-                Exit Sub
-            End If
-        ElseIf updating Then
-            If MsgBox("Are you sure you want to cancel updating category information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                updating = False
-            Else
-                Exit Sub
-            End If
-        End If
-
-        disablebuttons()
-        clearfields()
-        pnlinput.Enabled = False
-        categoryid = Nothing
-    End Sub
-
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
         fill()
-    End Sub
-
-    Private Sub txtcategoryname_GotFocus(sender As Object, e As EventArgs) Handles txtcategoryname.GotFocus
-        HandleFocus(shapecategory, True)
-    End Sub
-
-    Private Sub txtcategoryname_LostFocus(sender As Object, e As EventArgs) Handles txtcategoryname.LostFocus
-        HandleFocus(shapecategory, False)
     End Sub
 
     Private Sub txtsearch_GotFocus(sender As Object, e As EventArgs) Handles txtsearch.GotFocus
@@ -171,7 +92,6 @@
     Private Sub txtsearch_LostFocus(sender As Object, e As EventArgs) Handles txtsearch.LostFocus
         HandleFocus(shapesearch, False)
     End Sub
-
 
     ' Window resizing. Holds the window to the size this layout was drawn
     ' for, and keeps the drawn panels in step with the anchored ones.

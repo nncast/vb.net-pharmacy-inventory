@@ -5,10 +5,7 @@
     Private Sub DeliveryForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
         EnsureStockAfterColumn()
-        disableButtons()
-        pnlinput.Enabled = False
-
-        fillDrivers()
+        fill()
     End Sub
 
     Public Sub fill()
@@ -24,19 +21,12 @@
 
         lvOrdersToDeliver.Items.Clear()
         For Each row As DataRow In ds.Tables("orders").Rows
-            Dim item = lvOrdersToDeliver.Items.Add(row("id").ToString())
-            item.SubItems.Add(row("name").ToString())
-            item.SubItems.Add(row("orderdate").ToString())
+            With lvOrdersToDeliver.Items.Add(row("id").ToString()).SubItems
+                .Add(row("name").ToString())
+                .Add(row("orderdate").ToString())
+            End With
         Next
-    End Sub
-
-    Public Sub fillDrivers()
-        GetQuery("SELECT id, name FROM driver", "driver")
-        Dim dtDriver As DataTable = ds.Tables("driver").Copy()
-        cmbDriver.DataSource = dtDriver
-        cmbDriver.DisplayMember = "name"
-        cmbDriver.ValueMember = "id"
-        cmbDriver.SelectedIndex = -1
+        orderid = 0
     End Sub
 
     Public Sub fillDeliveryHistory()
@@ -54,164 +44,68 @@
         GetQuery(query, "delivery", P("@s", "%" & search & "%"))
 
         lvDeliveryHistory.Items.Clear()
-        For i = 0 To ds.Tables("delivery").Rows.Count - 1
-            Dim row = ds.Tables("delivery").Rows(i)
+        For Each row As DataRow In ds.Tables("delivery").Rows
             Dim item = lvDeliveryHistory.Items.Add(row("id").ToString())
             item.SubItems.Add(row("customer_name").ToString())
             item.SubItems.Add(If(IsDBNull(row("driver_name")), "N/A", row("driver_name").ToString()))
-            item.SubItems.Add(If(IsDBNull(row("license")), "N/A", row("license").ToString())) ' License
-            item.SubItems.Add(row("status").ToString())                     ' Status
-            item.SubItems.Add(row("dateassigned").ToString())               ' Delivery Date
-            item.Tag = If(IsDBNull(row("driver_id")), 0, row("driver_id"))  ' Store Driver ID in Tag
+            item.SubItems.Add(If(IsDBNull(row("license")), "N/A", row("license").ToString()))
+            item.SubItems.Add(row("status").ToString())
+            item.SubItems.Add(row("dateassigned").ToString())
         Next
-    End Sub
-
-    Public Sub clearFields()
-        cmbDriver.SelectedIndex = -1
-        cmbStatus.SelectedIndex = -1
-        txtorderid.Clear()
-        orderid = 0
         deliveryid = 0
-        disableButtons()
-        pnlinput.Enabled = False
     End Sub
 
-    Public Sub enableButtons()
-        btnassign.Enabled = True
-        btncancel.Enabled = True
-        btnsave.Enabled = True
+    ' Assigning a driver and editing a delivery both go through the same dialog:
+    ' it answers with its DialogResult, and OK means something was written.
+    Private Sub OpenDelivery(recordId As Integer, forOrder As Integer)
+        Using dlg As New DlgDelivery()
+            dlg.RecordID = recordId
+            dlg.OrderID = forOrder
+            If dlg.ShowDialog(Me) = DialogResult.OK Then fill()
+        End Using
     End Sub
 
-    Public Sub disableButtons()
-        btnassign.Enabled = False
-        btncancel.Enabled = False
-        btnsave.Enabled = False
+    Private Sub btnassign_Click(sender As Object, e As EventArgs) Handles btnassign.Click
+        If orderid = 0 Then
+            MsgBox("Select an order to deliver first.", MsgBoxStyle.Information, "No Selection")
+            Exit Sub
+        End If
+        OpenDelivery(0, orderid)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
-        enableButtons()
-        pnlinput.Enabled = True
+        If deliveryid = 0 Then
+            MsgBox("Select a delivery to update.", MsgBoxStyle.Information, "No Selection")
+            Exit Sub
+        End If
+        OpenDelivery(deliveryid, 0)
     End Sub
 
-
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If deliveryid = 0 Or cmbStatus.SelectedIndex = -1 Then
-            MsgBox("Select a delivery and a status.", MsgBoxStyle.Information, "Validation Error")
+    Private Sub lvOrdersToDeliver_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lvOrdersToDeliver.SelectedIndexChanged
+        If lvOrdersToDeliver.SelectedItems.Count = 0 Then
+            orderid = 0
             Exit Sub
         End If
-
-        If cmbDriver.SelectedIndex = -1 OrElse cmbDriver.SelectedValue Is Nothing Then
-            MsgBox("Select a driver.", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
-
-        Dim stockMessage As String
-        Try
-            stockMessage = DeliveryLogic.UpdateDelivery(deliveryid, CInt(cmbDriver.SelectedValue), cmbStatus.SelectedItem.ToString())
-        Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
-            ' The delivery may have been removed, or the stock may have run out
-            ' under us, so show the lists as they now are.
-            fillDeliveryHistory()
-            Exit Sub
-        End Try
-
-        Toast.Notify("Delivery status updated." & If(stockMessage = "", "", " " & stockMessage))
-        clearFields()
-        fillDeliveryHistory()
+        orderid = CInt(lvOrdersToDeliver.SelectedItems(0).SubItems(0).Text)
     End Sub
 
     Private Sub lvOrdersToDeliver_DoubleClick(sender As Object, e As EventArgs) Handles lvOrdersToDeliver.DoubleClick
         If lvOrdersToDeliver.SelectedItems.Count = 0 Then Exit Sub
+        OpenDelivery(0, CInt(lvOrdersToDeliver.SelectedItems(0).SubItems(0).Text))
+    End Sub
 
-        clearFields()
-        orderid = CInt(lvOrdersToDeliver.SelectedItems(0).SubItems(0).Text)
-        txtorderid.Text = orderid.ToString()
-        pnlinput.Enabled = True
-        enableButtons()
+    Private Sub lvDeliveryHistory_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lvDeliveryHistory.SelectedIndexChanged
+        If lvDeliveryHistory.SelectedItems.Count = 0 Then
+            deliveryid = 0
+            Exit Sub
+        End If
+        deliveryid = CInt(lvDeliveryHistory.SelectedItems(0).SubItems(0).Text)
     End Sub
 
     Private Sub lvDeliveryHistory_DoubleClick(sender As Object, e As EventArgs) Handles lvDeliveryHistory.DoubleClick
         If lvDeliveryHistory.SelectedItems.Count = 0 Then Exit Sub
-
-        clearFields()
-        Dim item As ListViewItem = lvDeliveryHistory.SelectedItems(0)
-        deliveryid = CInt(item.SubItems(0).Text)
-        ' The box is labelled Order ID, so show the delivery's order, not the delivery number.
-        txtorderid.Text = Convert.ToString(GetValue("SELECT orderid FROM customer_delivery WHERE id = @id", P("@id", deliveryid)))
-
-        Dim driverId = CInt(item.Tag)
-        Dim status = item.SubItems(4).Text
-
-        cmbDriver.SelectedValue = driverId
-        cmbStatus.SelectedItem = status
-
-        enableButtons()
+        OpenDelivery(CInt(lvDeliveryHistory.SelectedItems(0).SubItems(0).Text), 0)
     End Sub
-
-    Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
-        clearFields()
-    End Sub
-
-    Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
-        fillDeliveryHistory()
-    End Sub
-
-    Private Sub txtorderid_GotFocus(sender As Object, e As EventArgs) Handles txtorderid.GotFocus
-        HandleFocus(shapeid, True)
-    End Sub
-    Private Sub txtorderid_LostFocus(sender As Object, e As EventArgs) Handles txtorderid.LostFocus
-        HandleFocus(shapeid, False)
-    End Sub
-    Private Sub cmbDriver_GotFocus(sender As Object, e As EventArgs) Handles cmbDriver.GotFocus
-        HandleFocus(shapedriver, True)
-    End Sub
-    Private Sub cmbDriver_LostFocus(sender As Object, e As EventArgs) Handles cmbDriver.LostFocus
-        HandleFocus(shapedriver, False)
-    End Sub
-    Private Sub cmbStatus_GotFocus(sender As Object, e As EventArgs) Handles cmbStatus.GotFocus
-        HandleFocus(shapestatus, True)
-    End Sub
-    Private Sub cmbStatus_LostFocus(sender As Object, e As EventArgs) Handles cmbStatus.LostFocus
-        HandleFocus(shapestatus, False)
-    End Sub
-
-    Private Sub txtsearch_GotFocus(sender As Object, e As EventArgs) Handles txtsearch.GotFocus
-        HandleFocus(shapesearch, True)
-    End Sub
-    Private Sub txtsearch_LostFocus(sender As Object, e As EventArgs) Handles txtsearch.LostFocus
-        HandleFocus(shapesearch, False)
-    End Sub
-
-    Private Sub btnassign_Click(sender As Object, e As EventArgs) Handles btnassign.Click
-        If orderid = 0 Or cmbDriver.SelectedIndex = -1 Then
-            MsgBox("Please select an order and a driver before assigning.", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
-
-        If CInt(GetValue("SELECT COUNT(*) FROM order_driver WHERE orderid = @o", P("@o", orderid))) > 0 Then
-            MsgBox("This order already has a driver assigned.", MsgBoxStyle.Information, "Already Assigned")
-            fillOrdersToDeliver()
-            clearFields()
-            Exit Sub
-        End If
-
-        Try
-            DeliveryLogic.AssignDriver(orderid, CInt(cmbDriver.SelectedValue))
-        Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
-            fillOrdersToDeliver()
-            clearFields()
-            Exit Sub
-        End Try
-
-        Toast.Notify("Driver assigned successfully!")
-
-        fillOrdersToDeliver()
-        fillDeliveryHistory()
-        clearFields()
-    End Sub
-
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
         If deliveryid = 0 Then
@@ -225,7 +119,6 @@
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Found")
             fill()
-            clearFields()
             Exit Sub
         End Try
 
@@ -242,12 +135,19 @@
         End Try
 
         Toast.Notify("Delivery deleted successfully! Order is now available for assignment again.")
-
-        fillDeliveryHistory()
-        fillOrdersToDeliver()
-        clearFields()
+        fill()
     End Sub
 
+    Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
+        fillDeliveryHistory()
+    End Sub
+
+    Private Sub txtsearch_GotFocus(sender As Object, e As EventArgs) Handles txtsearch.GotFocus
+        HandleFocus(shapesearch, True)
+    End Sub
+    Private Sub txtsearch_LostFocus(sender As Object, e As EventArgs) Handles txtsearch.LostFocus
+        HandleFocus(shapesearch, False)
+    End Sub
 
     ' Window resizing. Holds the window to the size this layout was drawn
     ' for, and keeps the drawn panels in step with the anchored ones.
