@@ -1,14 +1,8 @@
 ﻿Public Class SupplierForm
-    Public adding As Boolean = False
-    Public updating As Boolean = False
     Public supplierid As Integer = Nothing
 
     Private Sub SupplierForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
-        btnnew.Enabled = True
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
-
         fill()
     End Sub
 
@@ -25,12 +19,11 @@
 
         supplierlist.Items.Clear()
 
-        For i = 0 To ds.Tables("supplier").Rows.Count - 1
-            Dim item = supplierlist.Items.Add(ds.Tables("supplier").Rows(i).Item("id").ToString())
-            With item.SubItems
-                .Add(ds.Tables("supplier").Rows(i).Item("name").ToString())
-                .Add(ds.Tables("supplier").Rows(i).Item("contact").ToString())
-                .Add(ds.Tables("supplier").Rows(i).Item("address").ToString())
+        For Each row As DataRow In ds.Tables("supplier").Rows
+            With supplierlist.Items.Add(row("id").ToString()).SubItems
+                .Add(row("name").ToString())
+                .Add(row("contact").ToString())
+                .Add(row("address").ToString())
             End With
         Next
     End Sub
@@ -39,11 +32,20 @@
         fill()
     End Sub
 
+    ' New, Update and the list's double-click all go through the same dialog:
+    ' it takes the supplier id -- 0 to add -- and answers with its DialogResult.
+    Private Sub OpenSupplier(recordId As Integer)
+        Using dlg As New DlgSupplier()
+            dlg.RecordID = recordId
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                fill()
+                supplierid = Nothing
+            End If
+        End Using
+    End Sub
+
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
-        enablebuttons()
-        clearfields()
-        adding = True
-        pnlinput.Enabled = True
+        OpenSupplier(0)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
@@ -51,34 +53,20 @@
             MsgBox("Select a supplier to update.", MsgBoxStyle.Information, "No Selection")
             Exit Sub
         End If
-
-        enablebuttons()
-        updating = True
-        pnlinput.Enabled = True
+        OpenSupplier(supplierid)
     End Sub
 
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtsuppliername.Text.Trim = "" Or txtcontact.Text.Trim = "" Or txtaddress.Text.Trim = "" Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information, "Validation Error")
+    Private Sub supplierlist_SelectedIndexChanged(sender As Object, e As EventArgs) Handles supplierlist.SelectedIndexChanged
+        If supplierlist.SelectedItems.Count = 0 Then
+            supplierid = Nothing
             Exit Sub
         End If
+        supplierid = CInt(supplierlist.SelectedItems(0).SubItems(0).Text)
+    End Sub
 
-        If adding Then
-            If SetQuery("INSERT INTO supplier (name, contact, address) VALUES (@name, @contact, @address)",
-                        P("@name", txtsuppliername.Text.Trim()), P("@contact", txtcontact.Text.Trim()), P("@address", txtaddress.Text.Trim())) Then
-                Toast.Notify("Supplier added successfully!")
-                adding = False
-                refreshForm()
-            End If
-
-        ElseIf updating Then
-            If SetQuery("UPDATE supplier SET name = @name, contact = @contact, address = @address WHERE id = @id",
-                        P("@name", txtsuppliername.Text.Trim()), P("@contact", txtcontact.Text.Trim()), P("@address", txtaddress.Text.Trim()), P("@id", supplierid)) Then
-                Toast.Notify("Supplier updated successfully!")
-                updating = False
-                refreshForm()
-            End If
-        End If
+    Private Sub supplierlist_DoubleClick(sender As Object, e As EventArgs) Handles supplierlist.DoubleClick
+        If supplierlist.SelectedItems.Count = 0 Then Exit Sub
+        OpenSupplier(CInt(supplierlist.SelectedItems(0).SubItems(0).Text))
     End Sub
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -96,86 +84,11 @@
 
         If MsgBox("Are you sure you want to delete this supplier?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
             If SetQuery("DELETE FROM supplier WHERE id = @id", P("@id", supplierid)) Then
+                supplierid = Nothing
+                fill()
                 Toast.Notify("Supplier deleted successfully!")
-                refreshForm()
             End If
         End If
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        Dim action As String = If(adding, "adding", If(updating, "updating", ""))
-        If action <> "" AndAlso MsgBox("Are you sure you want to cancel " & action & " supplier information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.No Then
-            Exit Sub
-        End If
-        adding = False
-        updating = False
-        refreshForm()
-    End Sub
-
-    Private Sub supplierlist_DoubleClick(sender As Object, e As EventArgs) Handles supplierlist.DoubleClick
-        If adding Or updating Or supplierlist.SelectedItems.Count = 0 Then Exit Sub
-
-        supplierid = CInt(supplierlist.SelectedItems(0).SubItems(0).Text)
-        txtsuppliername.Text = supplierlist.SelectedItems(0).SubItems(1).Text
-        txtcontact.Text = supplierlist.SelectedItems(0).SubItems(2).Text
-        txtaddress.Text = supplierlist.SelectedItems(0).SubItems(3).Text
-
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-    End Sub
-
-    Public Sub enablebuttons()
-        btnnew.Enabled = False
-        btnupdate.Enabled = False
-        btndelete.Enabled = False
-        btncancel.Enabled = True
-        btnsave.Enabled = True
-    End Sub
-
-    Public Sub disablebuttons()
-        btnnew.Enabled = True
-        btnupdate.Enabled = False
-        btndelete.Enabled = False
-        btncancel.Enabled = False
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
-    End Sub
-
-    Public Sub clearfields()
-        txtsuppliername.Clear()
-        txtcontact.Clear()
-        txtaddress.Clear()
-        supplierid = Nothing
-    End Sub
-
-    Public Sub refreshForm()
-        disablebuttons()
-        clearfields()
-        fill()
-    End Sub
-
-    Private Sub txtsuppliername_GotFocus(sender As Object, e As EventArgs) Handles txtsuppliername.GotFocus
-        HandleFocus(shapesupplier, True)
-    End Sub
-
-    Private Sub txtsuppliername_LostFocus(sender As Object, e As EventArgs) Handles txtsuppliername.LostFocus
-        HandleFocus(shapesupplier, False)
-    End Sub
-
-    Private Sub txtcontactk_GotFocus(sender As Object, e As EventArgs) Handles txtcontact.GotFocus
-        HandleFocus(shapecontact, True)
-    End Sub
-
-    Private Sub txtcontact_LostFocus(sender As Object, e As EventArgs) Handles txtcontact.LostFocus
-        HandleFocus(shapecontact, False)
-    End Sub
-
-    Private Sub txtaddress_GotFocus(sender As Object, e As EventArgs) Handles txtaddress.GotFocus
-        HandleFocus(shapeaddress, True)
-    End Sub
-
-    Private Sub txtaddress_LostFocus(sender As Object, e As EventArgs) Handles txtaddress.LostFocus
-        HandleFocus(shapeaddress, False)
     End Sub
 
     Private Sub txtsearch_GotFocus(sender As Object, e As EventArgs) Handles txtsearch.GotFocus
@@ -185,7 +98,6 @@
     Private Sub txtsearch_LostFocus(sender As Object, e As EventArgs) Handles txtsearch.LostFocus
         HandleFocus(shapesearch, False)
     End Sub
-
 
     ' Window resizing. Holds the window to the size this layout was drawn
     ' for, and keeps the drawn panels in step with the anchored ones.

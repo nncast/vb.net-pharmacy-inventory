@@ -28,6 +28,9 @@ Public Module Responsive
     ' the border style, so the frame is counted in.
     Public Sub Hold(window As Form)
         If window Is Nothing Then Return
+
+        ' Every window this runs on wears the app's own logo.
+        AppIcon.Apply(window)
         If Not window.TopLevel Then Return
 
         ' Never below the size this layout was drawn for, but never larger

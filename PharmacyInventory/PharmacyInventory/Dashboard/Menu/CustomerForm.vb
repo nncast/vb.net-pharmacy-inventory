@@ -1,16 +1,9 @@
 ﻿Public Class CustomerForm
-    Public adding As Boolean = False
-    Public updating As Boolean = False
     Public customerid As Integer = Nothing
 
     Private Sub CustomerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
-
         fill()
-
-        btnnew.Enabled = True
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
     End Sub
 
     Public Sub fill()
@@ -24,46 +17,29 @@
         GetQuery(query, "customer", P("@s", "%" & search & "%"))
         customerlist.Items.Clear()
 
-
-        For i = 0 To ds.Tables("customer").Rows.Count - 1
-            Dim item = customerlist.Items.Add(ds.Tables("customer").Rows(i).Item("id").ToString())
-            With item.SubItems
-                .Add(ds.Tables("customer").Rows(i).Item("name").ToString())
-                .Add(ds.Tables("customer").Rows(i).Item("contact").ToString())
-                .Add(ds.Tables("customer").Rows(i).Item("address").ToString())
+        For Each row As DataRow In ds.Tables("customer").Rows
+            With customerlist.Items.Add(row("id").ToString()).SubItems
+                .Add(row("name").ToString())
+                .Add(row("contact").ToString())
+                .Add(row("address").ToString())
             End With
         Next
     End Sub
 
-    Public Sub clearfields()
-        txtcustomername.Clear()
-        txtcontact.Clear()
-        txtaddress.Clear()
-        customerid = Nothing
-    End Sub
-
-    Public Sub enablebuttons()
-        btnnew.Enabled = False
-        btnupdate.Enabled = False
-        btndelete.Enabled = False
-        btncancel.Enabled = True
-        btnsave.Enabled = True
-    End Sub
-
-    Public Sub disablebuttons()
-        btnnew.Enabled = True
-        btnupdate.Enabled = False
-        btndelete.Enabled = False
-        btncancel.Enabled = False
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
+    ' New, Update and the list's double-click all go through the same dialog:
+    ' it takes the customer id -- 0 to add -- and answers with its DialogResult.
+    Private Sub OpenCustomer(recordId As Integer)
+        Using dlg As New DlgCustomer()
+            dlg.RecordID = recordId
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                fill()
+                customerid = Nothing
+            End If
+        End Using
     End Sub
 
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
-        enablebuttons()
-        clearfields()
-        adding = True
-        pnlinput.Enabled = True
+        OpenCustomer(0)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
@@ -71,34 +47,20 @@
             MsgBox("Select a customer to update.", MsgBoxStyle.Information, "No Selection")
             Exit Sub
         End If
-
-        enablebuttons()
-        updating = True
-        pnlinput.Enabled = True
+        OpenCustomer(customerid)
     End Sub
 
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtcustomername.Text.Trim = "" Or txtcontact.Text.Trim = "" Or txtaddress.Text.Trim = "" Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information, "Validation Error")
+    Private Sub customerlist_SelectedIndexChanged(sender As Object, e As EventArgs) Handles customerlist.SelectedIndexChanged
+        If customerlist.SelectedItems.Count = 0 Then
+            customerid = Nothing
             Exit Sub
         End If
+        customerid = CInt(customerlist.SelectedItems(0).SubItems(0).Text)
+    End Sub
 
-        If adding Then
-            If SetQuery("INSERT INTO customer (name, contact, address) VALUES (@name, @contact, @address)",
-                        P("@name", txtcustomername.Text.Trim()), P("@contact", txtcontact.Text.Trim()), P("@address", txtaddress.Text.Trim())) Then
-                Toast.Notify("Customer added successfully!")
-                adding = False
-                refreshForm()
-            End If
-
-        ElseIf updating Then
-            If SetQuery("UPDATE customer SET name = @name, contact = @contact, address = @address WHERE id = @id",
-                        P("@name", txtcustomername.Text.Trim()), P("@contact", txtcontact.Text.Trim()), P("@address", txtaddress.Text.Trim()), P("@id", customerid)) Then
-                Toast.Notify("Customer updated successfully!")
-                updating = False
-                refreshForm()
-            End If
-        End If
+    Private Sub customerlist_DoubleClick(sender As Object, e As EventArgs) Handles customerlist.DoubleClick
+        If customerlist.SelectedItems.Count = 0 Then Exit Sub
+        OpenCustomer(CInt(customerlist.SelectedItems(0).SubItems(0).Text))
     End Sub
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -116,77 +78,15 @@
 
         If MsgBox("Are you sure you want to delete this customer?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
             If SetQuery("DELETE FROM customer WHERE id = @id", P("@id", customerid)) Then
+                customerid = Nothing
+                fill()
                 Toast.Notify("Customer deleted successfully!")
-                refreshForm()
             End If
         End If
-    End Sub
-
-    Private Sub customerlist_DoubleClick(sender As Object, e As EventArgs) Handles customerlist.DoubleClick
-        If adding Or updating Or customerlist.SelectedItems.Count = 0 Then Exit Sub
-
-        customerid = CInt(customerlist.SelectedItems(0).SubItems(0).Text)
-        txtcustomername.Text = customerlist.SelectedItems(0).SubItems(1).Text
-        txtcontact.Text = customerlist.SelectedItems(0).SubItems(2).Text
-        txtaddress.Text = customerlist.SelectedItems(0).SubItems(3).Text
-
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        If adding Then
-            If MsgBox("Are you sure you want to cancel adding new customer information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                adding = False
-            Else
-                Exit Sub
-            End If
-        ElseIf updating Then
-            If MsgBox("Are you sure you want to cancel updating customer information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                updating = False
-            Else
-                Exit Sub
-            End If
-        End If
-
-        disablebuttons()
-        clearfields()
-        pnlinput.Enabled = False
-        customerid = Nothing
-    End Sub
-
-    Public Sub refreshForm()
-        disablebuttons()
-        clearfields()
-        fill()
     End Sub
 
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
         fill()
-    End Sub
-
-    Private Sub txtcustomername_GotFocus(sender As Object, e As EventArgs) Handles txtcustomername.GotFocus
-        HandleFocus(shapecustomer, True)
-    End Sub
-
-    Private Sub txtcustomername_LostFocus(sender As Object, e As EventArgs) Handles txtcustomername.LostFocus
-        HandleFocus(shapecustomer, False)
-    End Sub
-
-    Private Sub txtcontactk_GotFocus(sender As Object, e As EventArgs) Handles txtcontact.GotFocus
-        HandleFocus(shapecontact, True)
-    End Sub
-
-    Private Sub txtcontact_LostFocus(sender As Object, e As EventArgs) Handles txtcontact.LostFocus
-        HandleFocus(shapecontact, False)
-    End Sub
-
-    Private Sub txtaddress_GotFocus(sender As Object, e As EventArgs) Handles txtaddress.GotFocus
-        HandleFocus(shapeaddress, True)
-    End Sub
-
-    Private Sub txtaddress_LostFocus(sender As Object, e As EventArgs) Handles txtaddress.LostFocus
-        HandleFocus(shapeaddress, False)
     End Sub
 
     Private Sub txtsearch_GotFocus(sender As Object, e As EventArgs) Handles txtsearch.GotFocus

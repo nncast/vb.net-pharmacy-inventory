@@ -1,5 +1,8 @@
 ﻿Public Class Dashboard
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ' Every window of the app wears the app's own logo from here on.
+        AppIcon.Hook()
+
         switchPanel(HomeForm)
     End Sub
 
@@ -80,8 +83,6 @@
         lbltitle.Text = "Dashboard / Delivery"
         pnlhome.Visible = True
         DeliveryForm.fill()
-        DeliveryForm.fillDrivers()
-        DeliveryForm.fillOrdersToDeliver()
     End Sub
 
     Private Sub lbldriver_Click(sender As Object, e As EventArgs) Handles lbldriver.Click
