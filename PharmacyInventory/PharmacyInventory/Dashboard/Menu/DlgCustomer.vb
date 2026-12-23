@@ -1,4 +1,6 @@
-﻿' Adding and editing a customer both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a customer both happen here. The caller sets RecordID --
 ' 0 to add, a customer id to edit -- and reads the DialogResult: OK means the
 ' customer was written, anything else means nothing was.
 Public Class DlgCustomer
@@ -35,10 +37,7 @@ Public Class DlgCustomer
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtcustomername.Text.Trim = "" Or txtcontact.Text.Trim = "" Or txtaddress.Text.Trim = "" Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtcustomername, txtcontact, txtaddress) Then Exit Sub
 
         Dim saved As Boolean
         If RecordID > 0 Then
@@ -61,29 +60,5 @@ Public Class DlgCustomer
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub txtcustomername_GotFocus(sender As Object, e As EventArgs) Handles txtcustomername.GotFocus
-        HandleFocus(shapecustomer, True)
-    End Sub
-
-    Private Sub txtcustomername_LostFocus(sender As Object, e As EventArgs) Handles txtcustomername.LostFocus
-        HandleFocus(shapecustomer, False)
-    End Sub
-
-    Private Sub txtcontact_GotFocus(sender As Object, e As EventArgs) Handles txtcontact.GotFocus
-        HandleFocus(shapecontact, True)
-    End Sub
-
-    Private Sub txtcontact_LostFocus(sender As Object, e As EventArgs) Handles txtcontact.LostFocus
-        HandleFocus(shapecontact, False)
-    End Sub
-
-    Private Sub txtaddress_GotFocus(sender As Object, e As EventArgs) Handles txtaddress.GotFocus
-        HandleFocus(shapeaddress, True)
-    End Sub
-
-    Private Sub txtaddress_LostFocus(sender As Object, e As EventArgs) Handles txtaddress.LostFocus
-        HandleFocus(shapeaddress, False)
     End Sub
 End Class

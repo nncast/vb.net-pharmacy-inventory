@@ -1,4 +1,6 @@
-﻿' Both delivery jobs happen here. Assigning a driver to a waiting order sets
+﻿Imports Sash.UI.Controls
+
+' Both delivery jobs happen here. Assigning a driver to a waiting order sets
 ' OrderID and leaves RecordID at 0; editing a delivery sets RecordID. The
 ' caller reads the DialogResult: OK means the delivery was written.
 Public Class DlgDelivery
@@ -24,7 +26,7 @@ Public Class DlgDelivery
             ' A delivery starts out pending, so there is no status to pick yet,
             ' and the window closes up over the space the status box would take.
             ' The sizes are absolute so running this twice changes nothing.
-            Panel3.Visible = False
+            cmbStatus.Visible = False
             pnlinput.Size = New Size(420, 150)
             ShapeContainer2.Size = New Size(420, 150)
             RectangleShape2.Size = New Size(414, 142)
@@ -66,16 +68,10 @@ Public Class DlgDelivery
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If cmbDriver.SelectedIndex = -1 OrElse cmbDriver.SelectedValue Is Nothing Then
-            MsgBox("Select a driver.", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbDriver) Then Exit Sub
 
         If RecordID > 0 Then
-            If cmbStatus.SelectedIndex = -1 Then
-                MsgBox("Select a status.", MsgBoxStyle.Information, "Validation Error")
-                Exit Sub
-            End If
+            If Not SashField.AllFilled(cmbStatus) Then Exit Sub
 
             Dim stockMessage As String
             Try
@@ -122,24 +118,5 @@ Public Class DlgDelivery
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub txtorderid_GotFocus(sender As Object, e As EventArgs) Handles txtorderid.GotFocus
-        HandleFocus(shapeid, True)
-    End Sub
-    Private Sub txtorderid_LostFocus(sender As Object, e As EventArgs) Handles txtorderid.LostFocus
-        HandleFocus(shapeid, False)
-    End Sub
-    Private Sub cmbDriver_GotFocus(sender As Object, e As EventArgs) Handles cmbDriver.GotFocus
-        HandleFocus(shapedriver, True)
-    End Sub
-    Private Sub cmbDriver_LostFocus(sender As Object, e As EventArgs) Handles cmbDriver.LostFocus
-        HandleFocus(shapedriver, False)
-    End Sub
-    Private Sub cmbStatus_GotFocus(sender As Object, e As EventArgs) Handles cmbStatus.GotFocus
-        HandleFocus(shapestatus, True)
-    End Sub
-    Private Sub cmbStatus_LostFocus(sender As Object, e As EventArgs) Handles cmbStatus.LostFocus
-        HandleFocus(shapestatus, False)
     End Sub
 End Class

@@ -1,4 +1,6 @@
-﻿' Adding and editing a product both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a product both happen here. The caller sets RecordID --
 ' 0 to add, a product id to edit -- and reads the DialogResult: OK means the
 ' product was written, anything else means nothing was.
 Public Class DlgProduct
@@ -58,13 +60,10 @@ Public Class DlgProduct
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim price As Decimal
 
-        If txtproductname.Text.Trim = "" Or cbocategory.SelectedIndex = -1 Or txtprice.Text.Trim = "" Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtproductname, cbocategory, txtprice) Then Exit Sub
 
         If Not Decimal.TryParse(txtprice.Text.Trim(), price) OrElse price < 0 Then
-            MsgBox("Price must be a valid amount (0 or more).", MsgBoxStyle.Information, "Validation Error")
+            txtprice.Refuse("0 or more")
             Exit Sub
         End If
 
@@ -89,37 +88,5 @@ Public Class DlgProduct
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub txtproductname_GotFocus(sender As Object, e As EventArgs) Handles txtproductname.GotFocus
-        HandleFocus(shapeproduct, True)
-    End Sub
-
-    Private Sub txtproductname_LostFocus(sender As Object, e As EventArgs) Handles txtproductname.LostFocus
-        HandleFocus(shapeproduct, False)
-    End Sub
-
-    Private Sub cbocategory_GotFocus(sender As Object, e As EventArgs) Handles cbocategory.GotFocus
-        HandleFocus(shapecategory, True)
-    End Sub
-
-    Private Sub cbocategory_LostFocus(sender As Object, e As EventArgs) Handles cbocategory.LostFocus
-        HandleFocus(shapecategory, False)
-    End Sub
-
-    Private Sub txtstock_GotFocus(sender As Object, e As EventArgs) Handles txtstock.GotFocus
-        HandleFocus(shapestock, True)
-    End Sub
-
-    Private Sub txtstock_LostFocus(sender As Object, e As EventArgs) Handles txtstock.LostFocus
-        HandleFocus(shapestock, False)
-    End Sub
-
-    Private Sub txtprice_GotFocus(sender As Object, e As EventArgs) Handles txtprice.GotFocus
-        HandleFocus(shapeprice, True)
-    End Sub
-
-    Private Sub txtprice_LostFocus(sender As Object, e As EventArgs) Handles txtprice.LostFocus
-        HandleFocus(shapeprice, False)
     End Sub
 End Class

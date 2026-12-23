@@ -30,7 +30,7 @@ Partial Class DeliveryForm
         Me.Label7 = New System.Windows.Forms.Label()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnassign = New System.Windows.Forms.Button()
+        Me.btnassign = New Sash.UI.Controls.SashButton()
         Me.lvDeliveryHistory = New System.Windows.Forms.ListView()
         Me.ColumnHeader7 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader8 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -39,8 +39,8 @@ Partial Class DeliveryForm
         Me.ColumnHeader11 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader12 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.label5 = New System.Windows.Forms.Label()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.txtsearch = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
@@ -123,15 +123,11 @@ Partial Class DeliveryForm
         '
         'btnassign
         '
-        Me.btnassign.BackColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
-        Me.btnassign.Font = New System.Drawing.Font("Candara", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnassign.ForeColor = System.Drawing.Color.Transparent
         Me.btnassign.Location = New System.Drawing.Point(81, 24)
         Me.btnassign.Name = "btnassign"
         Me.btnassign.Size = New System.Drawing.Size(153, 49)
         Me.btnassign.TabIndex = 16
         Me.btnassign.Text = "+ Assign Driver"
-        Me.btnassign.UseVisualStyleBackColor = False
         '
         'lvDeliveryHistory
         '
@@ -190,28 +186,22 @@ Partial Class DeliveryForm
         'btnupdate
         '
         Me.btnupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnupdate.BackColor = System.Drawing.Color.White
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btnupdate.Location = New System.Drawing.Point(246, 24)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(119, 49)
         Me.btnupdate.TabIndex = 24
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndelete
         '
         Me.btndelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btndelete.BackColor = System.Drawing.Color.White
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btndelete.Location = New System.Drawing.Point(377, 24)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(119, 49)
         Me.btndelete.TabIndex = 25
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'Panel5
         '
@@ -302,7 +292,7 @@ Partial Class DeliveryForm
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btnassign As System.Windows.Forms.Button
+    Friend WithEvents btnassign As Sash.UI.Controls.SashButton
     Friend WithEvents lvDeliveryHistory As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader7 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader8 As System.Windows.Forms.ColumnHeader
@@ -311,12 +301,12 @@ Partial Class DeliveryForm
     Friend WithEvents ColumnHeader11 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader12 As System.Windows.Forms.ColumnHeader
     Friend WithEvents label5 As System.Windows.Forms.Label
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents Label7 As System.Windows.Forms.Label
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btndelete As System.Windows.Forms.Button
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
     Friend WithEvents Panel5 As System.Windows.Forms.Panel
     Friend WithEvents Label6 As System.Windows.Forms.Label
     Friend WithEvents ShapeContainer6 As Microsoft.VisualBasic.PowerPacks.ShapeContainer

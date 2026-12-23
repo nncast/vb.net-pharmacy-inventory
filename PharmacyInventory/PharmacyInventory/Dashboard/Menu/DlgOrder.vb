@@ -1,4 +1,6 @@
-﻿' Adding and editing an order both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing an order both happen here. The caller sets RecordID --
 ' 0 to add, an order id to edit -- and reads the DialogResult: OK means the
 ' order was written, anything else means nothing was.
 Public Class DlgOrder
@@ -83,19 +85,16 @@ Public Class DlgOrder
 
     Private Sub btnAddToCart_Click(sender As Object, e As EventArgs) Handles btnaddtocart.Click
         ' The customer is checked when the order is saved, so items can go in first.
-        If cmbproduct.SelectedIndex = -1 Then
-            MsgBox("Please select a product.", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbproduct) Then Exit Sub
 
         ' With no stock the quantity box is capped at 0, so say why instead of asking for a quantity.
         If CInt(cmbproduct.SelectedItem("stock")) <= 0 Then
-            MsgBox(cmbproduct.Text & " is out of stock.", MsgBoxStyle.Information, "Out of Stock")
+            cmbproduct.Refuse("Out of stock")
             Exit Sub
         End If
 
         If numquantity.Value <= 0 Then
-            MsgBox("Please enter a quantity greater than zero.", MsgBoxStyle.Information, "Validation Error")
+            numquantity.Refuse("Must be above zero")
             Exit Sub
         End If
 
@@ -114,7 +113,7 @@ Public Class DlgOrder
 
         Dim newQuantity As Integer = quantity + If(existing Is Nothing, 0, CInt(existing.SubItems(1).Text))
         If newQuantity > stock Then
-            MsgBox("Only " & stock & " in stock for " & productName & ".", MsgBoxStyle.Information, "Not Enough Stock")
+            numquantity.Refuse("Only " & stock & " in stock")
             Exit Sub
         End If
 
@@ -157,7 +156,7 @@ Public Class DlgOrder
         UpdateTotal()
     End Sub
 
-    ' Delete removes the selected cart line; Enter in the product or quantity box adds to the cart.
+    ' Delete removes the selected cart line.
     Private Sub lvcart_KeyDown(sender As Object, e As KeyEventArgs) Handles lvcart.KeyDown
         If e.KeyCode = Keys.Delete AndAlso lvcart.SelectedItems.Count > 0 Then
             btnremovefromcart.PerformClick()
@@ -165,13 +164,15 @@ Public Class DlgOrder
         End If
     End Sub
 
-    Private Sub AddOnEnter(sender As Object, e As KeyEventArgs) Handles cmbproduct.KeyDown, numquantity.KeyDown
-        If e.KeyCode = Keys.Enter Then
+    ' Enter in the product or quantity box adds to the cart. The dialog would
+    ' otherwise take it for its Save button before either box saw it.
+    Protected Overrides Function ProcessDialogKey(keyData As Keys) As Boolean
+        If keyData = Keys.Enter AndAlso (cmbproduct.ContainsFocus OrElse numquantity.ContainsFocus) Then
             btnaddtocart.PerformClick()
-            e.Handled = True
-            e.SuppressKeyPress = True
+            Return True
         End If
-    End Sub
+        Return MyBase.ProcessDialogKey(keyData)
+    End Function
 
     Private Sub cmbproduct_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbproduct.SelectedIndexChanged
         If cmbproduct.SelectedIndex >= 0 Then
@@ -190,10 +191,7 @@ Public Class DlgOrder
             Exit Sub
         End If
 
-        If cmbcustomer.SelectedIndex = -1 OrElse cmbcustomer.SelectedValue Is Nothing Then
-            MsgBox("Please select a customer.", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbcustomer) Then Exit Sub
 
         Dim customerId As Integer = CInt(cmbcustomer.SelectedValue)
 
@@ -224,29 +222,5 @@ Public Class DlgOrder
 
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub cmbcustomer_GotFocus(sender As Object, e As EventArgs) Handles cmbcustomer.GotFocus
-        HandleFocus(shapecustomer, True)
-    End Sub
-
-    Private Sub cmbcustomer_LostFocus(sender As Object, e As EventArgs) Handles cmbcustomer.LostFocus
-        HandleFocus(shapecustomer, False)
-    End Sub
-
-    Private Sub cmbproduct_GotFocus(sender As Object, e As EventArgs) Handles cmbproduct.GotFocus
-        HandleFocus(shapeproduct, True)
-    End Sub
-
-    Private Sub cmbproduct_LostFocus(sender As Object, e As EventArgs) Handles cmbproduct.LostFocus
-        HandleFocus(shapeproduct, False)
-    End Sub
-
-    Private Sub numquantity_GotFocus(sender As Object, e As EventArgs) Handles numquantity.GotFocus
-        HandleFocus(shapequantity, True)
-    End Sub
-
-    Private Sub numquantity_LostFocus(sender As Object, e As EventArgs) Handles numquantity.LostFocus
-        HandleFocus(shapequantity, False)
     End Sub
 End Class
