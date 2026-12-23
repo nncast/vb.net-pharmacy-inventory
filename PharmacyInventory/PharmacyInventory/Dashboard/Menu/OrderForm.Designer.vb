@@ -23,9 +23,9 @@ Partial Class OrderForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btnnew = New System.Windows.Forms.Button()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
         Me.txtsearch = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
@@ -59,37 +59,29 @@ Partial Class OrderForm
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.White
-        Me.btndelete.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btndelete.Location = New System.Drawing.Point(296, 0)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(119, 49)
         Me.btndelete.TabIndex = 20
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnupdate
         '
-        Me.btnupdate.BackColor = System.Drawing.Color.White
-        Me.btnupdate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btnupdate.Location = New System.Drawing.Point(165, 0)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(119, 49)
         Me.btnupdate.TabIndex = 11
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
-        Me.btnnew.Font = New System.Drawing.Font("Candara", 13.8!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnnew.ForeColor = System.Drawing.Color.White
         Me.btnnew.Location = New System.Drawing.Point(0, 0)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(153, 49)
         Me.btnnew.TabIndex = 21
         Me.btnnew.Text = "+   New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'txtsearch
         '
@@ -199,13 +191,13 @@ Partial Class OrderForm
 
     End Sub
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents lvOrderHistory As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnnew As System.Windows.Forms.Button
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
     Friend WithEvents ShapeContainer6 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape5 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Label4 As System.Windows.Forms.Label

@@ -1,4 +1,6 @@
-﻿' Adding and editing a driver both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a driver both happen here. The caller sets RecordID --
 ' 0 to add, a driver id to edit -- and reads the DialogResult: OK means the
 ' driver was written, anything else means nothing was.
 Public Class DlgDriver
@@ -34,15 +36,12 @@ Public Class DlgDriver
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtname.Text.Trim = "" Or txtlicense.Text.Trim = "" Then
-            MsgBox("All fields are required!", MsgBoxStyle.Information, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtname, txtlicense) Then Exit Sub
 
         ' A licence number belongs to one driver only.
         If CInt(GetValue("SELECT COUNT(*) FROM driver WHERE license = @l AND id <> @id",
                          P("@l", txtlicense.Text.Trim()), P("@id", If(RecordID > 0, RecordID, -1)))) > 0 Then
-            MsgBox("Another driver already has that licence number.", MsgBoxStyle.Critical, "Validation Error")
+            txtlicense.Refuse("Another driver already has this number")
             Exit Sub
         End If
 
@@ -65,21 +64,5 @@ Public Class DlgDriver
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub txtname_GotFocus(sender As Object, e As EventArgs) Handles txtname.GotFocus
-        HandleFocus(shapename, True)
-    End Sub
-
-    Private Sub txtname_LostFocus(sender As Object, e As EventArgs) Handles txtname.LostFocus
-        HandleFocus(shapename, False)
-    End Sub
-
-    Private Sub txtlicense_GotFocus(sender As Object, e As EventArgs) Handles txtlicense.GotFocus
-        HandleFocus(shapelicense, True)
-    End Sub
-
-    Private Sub txtlicense_LostFocus(sender As Object, e As EventArgs) Handles txtlicense.LostFocus
-        HandleFocus(shapelicense, False)
     End Sub
 End Class

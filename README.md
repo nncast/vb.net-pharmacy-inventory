@@ -34,6 +34,7 @@
 
 - Inventory management with stock in/out tracking
 - Adding and editing a record in a dialog of its own, opened from New, Update or a double-click on the list
+- A mistake is explained right under the field it is in, and what you typed stays
 - Delivery tracking and driver assignment
 - Windows Forms interface for ease of use, in a window that can be resized and maximised
 - MySQL database integration
@@ -43,7 +44,7 @@
 | Category | Details |
 | --- | --- |
 | Language | Visual Basic .NET |
-| UI | Windows Forms |
+| UI | Windows Forms, with [Sash.UI](https://github.com/nncast/sash/tree/main/ui) fields and buttons |
 | Framework | .NET Framework 4.8.1 |
 | Database | MySQL / MariaDB (XAMPP or WAMP) — database `dbpharmacy` |
 | Driver | MySql.Data (MySQL Connector/NET) |
@@ -58,6 +59,7 @@
 | XAMPP or WAMP (for MySQL) | [XAMPP](https://www.apachefriends.org/index.html) · [WAMP](https://www.wampserver.com/en/) |
 | SQLYog or any MySQL client | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
+| Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
 
 ## Setup and run instructions
 

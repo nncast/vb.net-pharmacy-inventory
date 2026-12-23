@@ -33,12 +33,12 @@ Partial Class StockInForm
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader6 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.btnnew = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
         Me.ShapeContainer5 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.shapesearch = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.RectangleShape3 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
@@ -131,16 +131,11 @@ Partial Class StockInForm
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.Font = New System.Drawing.Font("Candara", 13.8!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnnew.ForeColor = System.Drawing.Color.Transparent
         Me.btnnew.Location = New System.Drawing.Point(81, 24)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(153, 49)
         Me.btnnew.TabIndex = 14
         Me.btnnew.Text = "+   New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'ShapeContainer5
         '
@@ -175,26 +170,22 @@ Partial Class StockInForm
         'btndelete
         '
         Me.btndelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btndelete.BackColor = System.Drawing.Color.White
-        Me.btndelete.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btndelete.Location = New System.Drawing.Point(377, 24)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(119, 49)
         Me.btndelete.TabIndex = 16
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnupdate
         '
         Me.btnupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnupdate.BackColor = System.Drawing.Color.White
-        Me.btnupdate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(5, Byte), Integer), CType(CType(102, Byte), Integer), CType(CType(187, Byte), Integer))
         Me.btnupdate.Location = New System.Drawing.Point(246, 24)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(119, 49)
         Me.btnupdate.TabIndex = 15
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'StockInForm
         '
@@ -224,9 +215,9 @@ Partial Class StockInForm
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
     Friend WithEvents txtsearch As System.Windows.Forms.TextBox
     Friend WithEvents ShapeContainer5 As Microsoft.VisualBasic.PowerPacks.ShapeContainer

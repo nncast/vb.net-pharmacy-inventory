@@ -56,13 +56,13 @@ Partial Class HomeForm
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.btncategory = New System.Windows.Forms.Button()
+        Me.btncategory = New Sash.UI.Controls.SashButton()
         Me.Label6 = New System.Windows.Forms.Label()
-        Me.btndeliveries = New System.Windows.Forms.Button()
-        Me.btnorders = New System.Windows.Forms.Button()
-        Me.btnstockout = New System.Windows.Forms.Button()
-        Me.btnstockin = New System.Windows.Forms.Button()
-        Me.btnproducts = New System.Windows.Forms.Button()
+        Me.btndeliveries = New Sash.UI.Controls.SashButton()
+        Me.btnorders = New Sash.UI.Controls.SashButton()
+        Me.btnstockout = New Sash.UI.Controls.SashButton()
+        Me.btnstockin = New Sash.UI.Controls.SashButton()
+        Me.btnproducts = New Sash.UI.Controls.SashButton()
         Me.ShapeContainer7 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape7 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Label5 = New System.Windows.Forms.Label()
@@ -424,7 +424,7 @@ Partial Class HomeForm
         Me.btncategory.Size = New System.Drawing.Size(131, 41)
         Me.btncategory.TabIndex = 10
         Me.btncategory.Text = "Category"
-        Me.btncategory.UseVisualStyleBackColor = True
+        Me.btncategory.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Label6
         '
@@ -445,7 +445,7 @@ Partial Class HomeForm
         Me.btndeliveries.Size = New System.Drawing.Size(131, 41)
         Me.btndeliveries.TabIndex = 4
         Me.btndeliveries.Text = "Deliveries"
-        Me.btndeliveries.UseVisualStyleBackColor = True
+        Me.btndeliveries.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnorders
         '
@@ -454,7 +454,7 @@ Partial Class HomeForm
         Me.btnorders.Size = New System.Drawing.Size(131, 41)
         Me.btnorders.TabIndex = 3
         Me.btnorders.Text = "Orders"
-        Me.btnorders.UseVisualStyleBackColor = True
+        Me.btnorders.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnstockout
         '
@@ -463,7 +463,7 @@ Partial Class HomeForm
         Me.btnstockout.Size = New System.Drawing.Size(131, 41)
         Me.btnstockout.TabIndex = 2
         Me.btnstockout.Text = "Stock Out"
-        Me.btnstockout.UseVisualStyleBackColor = True
+        Me.btnstockout.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnstockin
         '
@@ -472,7 +472,7 @@ Partial Class HomeForm
         Me.btnstockin.Size = New System.Drawing.Size(131, 41)
         Me.btnstockin.TabIndex = 1
         Me.btnstockin.Text = "Stock In"
-        Me.btnstockin.UseVisualStyleBackColor = True
+        Me.btnstockin.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnproducts
         '
@@ -481,7 +481,7 @@ Partial Class HomeForm
         Me.btnproducts.Size = New System.Drawing.Size(131, 41)
         Me.btnproducts.TabIndex = 0
         Me.btnproducts.Text = "Products"
-        Me.btnproducts.UseVisualStyleBackColor = True
+        Me.btnproducts.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'ShapeContainer7
         '
@@ -692,11 +692,11 @@ Partial Class HomeForm
     Friend WithEvents recentdeliveries As System.Windows.Forms.ListView
     Friend WithEvents recentorders As System.Windows.Forms.ListView
     Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents btndeliveries As System.Windows.Forms.Button
-    Friend WithEvents btnorders As System.Windows.Forms.Button
-    Friend WithEvents btnstockout As System.Windows.Forms.Button
-    Friend WithEvents btnstockin As System.Windows.Forms.Button
-    Friend WithEvents btnproducts As System.Windows.Forms.Button
+    Friend WithEvents btndeliveries As Sash.UI.Controls.SashButton
+    Friend WithEvents btnorders As Sash.UI.Controls.SashButton
+    Friend WithEvents btnstockout As Sash.UI.Controls.SashButton
+    Friend WithEvents btnstockin As Sash.UI.Controls.SashButton
+    Friend WithEvents btnproducts As Sash.UI.Controls.SashButton
     Friend WithEvents Label5 As System.Windows.Forms.Label
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
@@ -725,5 +725,5 @@ Partial Class HomeForm
     Friend WithEvents Label6 As System.Windows.Forms.Label
     Friend WithEvents ShapeContainer7 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape7 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btncategory As System.Windows.Forms.Button
+    Friend WithEvents btncategory As Sash.UI.Controls.SashButton
 End Class

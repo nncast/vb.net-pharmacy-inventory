@@ -1,4 +1,6 @@
-﻿' Adding and editing a stock-in record both happen here. The caller sets
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a stock-in record both happen here. The caller sets
 ' RecordID -- 0 to add, a stock-in id to edit -- and reads the DialogResult:
 ' OK means the record was written, anything else means nothing was.
 Public Class DlgStockIn
@@ -59,13 +61,10 @@ Public Class DlgStockIn
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If cmbsupplier.SelectedIndex = -1 Or cmbProduct.SelectedIndex = -1 Then
-            MsgBox("Please complete all fields.", MsgBoxStyle.Information, "Missing Information")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbsupplier, cmbProduct) Then Exit Sub
 
         If numquantity.Value <= 0 Then
-            MsgBox("Quantity must be greater than zero.", MsgBoxStyle.Information, "Missing Information")
+            numquantity.Refuse("Above zero")
             Exit Sub
         End If
 
@@ -93,29 +92,5 @@ Public Class DlgStockIn
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub cmbsupplier_GotFocus(sender As Object, e As EventArgs) Handles cmbsupplier.GotFocus
-        HandleFocus(shapesupplier, True)
-    End Sub
-
-    Private Sub cmbsupplier_LostFocus(sender As Object, e As EventArgs) Handles cmbsupplier.LostFocus
-        HandleFocus(shapesupplier, False)
-    End Sub
-
-    Private Sub cmbProduct_GotFocus(sender As Object, e As EventArgs) Handles cmbProduct.GotFocus
-        HandleFocus(shapeproduct, True)
-    End Sub
-
-    Private Sub cmbProduct_LostFocus(sender As Object, e As EventArgs) Handles cmbProduct.LostFocus
-        HandleFocus(shapeproduct, False)
-    End Sub
-
-    Private Sub numquantity_GotFocus(sender As Object, e As EventArgs) Handles numquantity.GotFocus
-        HandleFocus(shapequantity, True)
-    End Sub
-
-    Private Sub numquantity_LostFocus(sender As Object, e As EventArgs) Handles numquantity.LostFocus
-        HandleFocus(shapequantity, False)
     End Sub
 End Class

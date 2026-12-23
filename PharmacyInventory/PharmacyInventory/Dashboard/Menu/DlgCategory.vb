@@ -1,4 +1,6 @@
-﻿' Adding and editing a category both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a category both happen here. The caller sets RecordID --
 ' 0 to add, a category id to edit -- and reads the DialogResult: OK means the
 ' category was written, anything else means nothing was.
 Public Class DlgCategory
@@ -32,14 +34,11 @@ Public Class DlgCategory
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtcategoryname.Text.Trim = "" Then
-            MsgBox("Category name is required!", MsgBoxStyle.Critical, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtcategoryname) Then Exit Sub
 
         If CInt(GetValue("SELECT COUNT(*) FROM category WHERE categoryname = @n AND id <> @id",
                          P("@n", txtcategoryname.Text.Trim()), P("@id", If(RecordID > 0, RecordID, -1)))) > 0 Then
-            MsgBox("A category with this name already exists.", MsgBoxStyle.Critical, "Validation Error")
+            txtcategoryname.Refuse("A category with this name already exists")
             Exit Sub
         End If
 
@@ -61,13 +60,5 @@ Public Class DlgCategory
     Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
         Me.DialogResult = DialogResult.Cancel
         Me.Close()
-    End Sub
-
-    Private Sub txtcategoryname_GotFocus(sender As Object, e As EventArgs) Handles txtcategoryname.GotFocus
-        HandleFocus(shapecategory, True)
-    End Sub
-
-    Private Sub txtcategoryname_LostFocus(sender As Object, e As EventArgs) Handles txtcategoryname.LostFocus
-        HandleFocus(shapecategory, False)
     End Sub
 End Class
