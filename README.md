@@ -21,7 +21,7 @@
 
 **Pharmease Medical Store** is a desktop-based inventory management system developed in **VB.NET** for pharmacies and medical suppliers. It enables real-time tracking of inventory levels, supply movement, and delivery logistics, including driver dispatch and delivery records.
 
-> **Current version: v0.6.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
+> **Current version: v0.6.0**. New fields and buttons that explain missing and wrong values right under the field. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/home.png" width="400" alt="Home dashboard"/>
@@ -34,7 +34,7 @@
 
 - Inventory management with stock in/out tracking
 - Adding and editing a record in a dialog of its own, opened from New, Update or a double-click on the list
-- A mistake is explained right under the field it is in, and what you typed stays
+- Missing and wrong values are explained right under their field, and what you typed stays
 - Delivery tracking and driver assignment
 - Windows Forms interface for ease of use, in a window that can be resized and maximised
 - MySQL database integration
