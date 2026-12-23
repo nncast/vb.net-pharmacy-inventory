@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.5.1-0566BB?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-0.6.0-0566BB?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/status-complete-1A7F37?style=flat-square" alt="status">
   <img src="https://img.shields.io/badge/VB.NET-Windows_Forms-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="VB.NET">
   <img src="https://img.shields.io/badge/.NET_Framework-4.8.1-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Framework">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <b>Download v0.5.1:</b>
-  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.5.1/PharmacyInventory-v0.5.1-Windows.zip">Windows (.zip)</a> ·
-  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.5.1.zip">Source (.zip)</a> |
+  <b>Download v0.6.0:</b>
+  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.6.0/PharmacyInventory-v0.6.0-Windows.zip">Windows (.zip)</a> ·
+  <a href="https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.6.0.zip">Source (.zip)</a> |
   <a href="https://github.com/nncast/vb.net-pharmacy-inventory/releases">All releases</a>
 </p>
 
@@ -21,7 +21,7 @@
 
 **Pharmease Medical Store** is a desktop-based inventory management system developed in **VB.NET** for pharmacies and medical suppliers. It enables real-time tracking of inventory levels, supply movement, and delivery logistics, including driver dispatch and delivery records.
 
-> **Current version: v0.5.1** — a maintenance release: the copyright notice now reads 2026. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
+> **Current version: v0.6.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-pharmacy-inventory/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/home.png" width="400" alt="Home dashboard"/>
@@ -65,14 +65,14 @@
 
 **Windows build (no Visual Studio needed)**
 
-1. Download [`PharmacyInventory-v0.5.1-Windows.zip`](https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.5.1/PharmacyInventory-v0.5.1-Windows.zip) from the [v0.5.1 release](https://github.com/nncast/vb.net-pharmacy-inventory/releases/tag/v0.5.1) and extract it.
+1. Download [`PharmacyInventory-v0.6.0-Windows.zip`](https://github.com/nncast/vb.net-pharmacy-inventory/releases/download/v0.6.0/PharmacyInventory-v0.6.0-Windows.zip) from the [v0.6.0 release](https://github.com/nncast/vb.net-pharmacy-inventory/releases/tag/v0.6.0) and extract it.
 2. Start MySQL (XAMPP, WAMP, or another server) and import `database/dbpharmacy.sql` from the extracted folder.
 3. If your MySQL server, port, user or password differ from `localhost:3306` / `root` / no password, open `PharmacyInventory.exe.config` in Notepad and edit the `PharmacyDb` connection string.
 4. Run `PharmacyInventory.exe`.
 
 **From source**
 
-1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.5.1.zip).
+1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-pharmacy-inventory/archive/refs/tags/v0.6.0.zip).
    ```bash
    git clone https://github.com/nncast/vb.net-pharmacy-inventory.git
    ```
